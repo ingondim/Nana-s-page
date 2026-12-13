@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naná — feito à mão com amor</title>
+<meta name="description" content="Crochê artesanal da Naná: amigurumis, acessórios e mimos para a casa, feitos à mão com amor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: { creme: '#F9F4EC', areia: '#EDE0C9', canela: '#7C5332', rosa: '#F2A7A0', blush: '#F7C8C3', folha: '#9AA873' },
+        fontFamily: { marca: ['Lobster', 'cursive'], corpo: ['Quicksand', 'system-ui', 'sans-serif'] },
+        boxShadow: { fofa: '0 6px 0 -1px rgba(124,83,50,.18), 0 12px 24px -10px rgba(124,83,50,.35)', macia: '0 14px 34px -18px rgba(124,83,50,.45)' }
+      }
+    }
+  };
+</script>
+<style>
+  body { background-color:#F9F4EC; background-image:radial-gradient(rgba(124,83,50,.11) 1.2px, transparent 1.3px); background-size:22px 22px; }
+  section[id] { scroll-margin-top:88px; }
+
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; border-radius:999px; font-weight:700; padding:.8rem 1.5rem; border:2px solid #7C5332; transition:transform .2s, box-shadow .2s, background-color .2s; }
+  .btn:hover { transform:translateY(-2px); }
+  .btn:active { transform:translateY(2px); box-shadow:none; }
+  .btn-cheio { background:#7C5332; color:#F9F4EC; box-shadow:0 5px 0 rgba(124,83,50,.3); }
+  .btn-rosa { background:#F2A7A0; color:#4E321D; box-shadow:0 5px 0 rgba(124,83,50,.25); }
+  .btn-claro { background:#FFFDF9; color:#7C5332; box-shadow:0 5px 0 rgba(124,83,50,.18); }
+  :focus-visible { outline:3px dashed #7C5332; outline-offset:3px; }
+
+  .campo { width:100%; border-radius:1.1rem; border:2px solid #EDE0C9; background:#FFFDF9; padding:.75rem 1rem; color:#5A3B22; transition:border-color .2s, box-shadow .2s; }
+  .campo:focus { outline:none; border-color:#7C5332; box-shadow:0 0 0 4px #F7C8C3; }
+
+  /* Babadinhos de crochê */
+  .babado { --cor:#EDE0C9; height:22px; position:relative; z-index:1; pointer-events:none; }
+  .babado-cima { background:radial-gradient(circle at 22px 22px, transparent 3px, var(--cor) 4px, var(--cor) 21px, transparent 22px) repeat-x; background-size:44px 22px; }
+  .babado-baixo { background:radial-gradient(circle at 22px 0, transparent 3px, var(--cor) 4px, var(--cor) 21px, transparent 22px) repeat-x; background-size:44px 22px; }
+
+  .flutua { animation:flutua 5s ease-in-out infinite; }
+  @keyframes flutua { 50% { transform:translateY(-12px) rotate(1.5deg); } }
+  .revela { opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; }
+  .revela.visivel { opacity:1; transform:none; }
+  .surge { animation:surge .45s ease both; }
+  @keyframes surge { from { opacity:0; transform:translateY(16px) scale(.96); } }
+  .pulo { animation:pulo .5s ease; }
+  @keyframes pulo { 40% { transform:scale(1.45) rotate(-8deg); } }
+
+  dialog { color:#7C5332; }
+  dialog::backdrop { background:rgba(78,50,29,.45); backdrop-filter:blur(3px); }
+  dialog[open].janela { animation:surge .35s ease; }
+  #sacola { margin:0 0 0 auto; height:100%; max-height:100%; width:min(100%, 26rem); }
+  #sacola[open] { animation:desliza .35s cubic-bezier(.2,.8,.25,1); }
+  #sacola.saindo { animation:desliza .25s ease reverse forwards; }
+  @keyframes desliza { from { transform:translateX(100%); } }
+  body:has(dialog[open]) { overflow:hidden; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior:auto !important; }
+    *, *::before, *::after { animation:none !important; transition:none !important; }
+    .revela { opacity:1; transform:none; }
+  }
+</style>
+</head>
+<body class="font-corpo text-canela antialiased">
+
+<!-- ========== Desenhos reutilizáveis (mascote e ícones) ========== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="ponto" width="22" height="14" patternUnits="userSpaceOnUse">
+      <path d="M0 4q5.5 9 11 0q5.5 9 11 0" fill="none" stroke="#C9A877" stroke-width="2.2" stroke-linecap="round"/>
+    </pattern>
+  </defs>
+
+  <symbol id="mascote" viewBox="0 0 240 285">
+    <g stroke="#7C5332" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+      <!-- coque -->
+      <ellipse cx="110" cy="38" rx="34" ry="31" fill="#BF9466"/>
+      <path d="M88 26q22 8 30 40M106 10q24 14 29 44M80 44q14 4 20 20" fill="none" stroke-width="3.5"/>
+      <!-- cabelo -->
+      <path d="M39 136C30 82 64 48 110 48s80 34 71 88z" fill="#BF9466"/>
+      <!-- rosto, com a franja repartida ao meio -->
+      <path d="M50 119C76 116 101 103 110 81c9 22 34 35 60 38 5 41-23 67-60 67s-65-26-60-67z" fill="#F8D9BC"/>
+      <path d="M103 68C94 86 72 99 44 100M117 68c9 18 31 31 59 32" fill="none" stroke-width="3.5"/>
+      <!-- orelhas -->
+      <path d="M49 126c-20-8-22 30 3 25M171 126c20-8 22 30-3 25" fill="#F8D9BC"/>
+      <!-- olhos, nariz e sorriso -->
+      <path d="M74 128q9-12 19 0M127 128q9-12 19 0M106 139q4-4 8 0M97 150q13 14 26 0" fill="none"/>
+      <g stroke="none" fill="#F2A7A0" opacity=".65"><ellipse cx="69" cy="149" rx="13" ry="10"/><ellipse cx="151" cy="149" rx="13" ry="10"/></g>
+      <!-- braços -->
+      <path d="M68 205q-20 14-22 38M152 205q14 28 44 32" fill="none" stroke-width="19"/>
+      <path d="M68 205q-20 14-22 38M152 205q14 28 44 32" fill="none" stroke="#F8D9BC" stroke-width="10"/>
+      <!-- vestido em ponto de crochê -->
+      <path d="M84 184q26 14 52 0l30 17-9 20-9-5 20 52q-58 20-116 0l20-52-9 5-9-20z" fill="#EFDCB4"/>
+      <path d="M84 184q26 14 52 0l30 17-9 20-9-5 20 52q-58 20-116 0l20-52-9 5-9-20z" fill="url(#ponto)"/>
+      <!-- caule, folha e mãozinha -->
+      <path d="M197 272l15-92" fill="none"/>
+      <path d="M205 222q22 3 28-16-22-5-28 16z" fill="#9AA873" stroke-width="3.5"/>
+      <circle cx="201" cy="240" r="11" fill="#F8D9BC"/>
+    </g>
+    <!-- florzinha da mão -->
+    <g transform="translate(213 174)">
+      <g fill="#7C5332"><circle cy="-12" r="13"/><circle cx="11.4" cy="-3.7" r="13"/><circle cx="7" cy="9.7" r="13"/><circle cx="-7" cy="9.7" r="13"/><circle cx="-11.4" cy="-3.7" r="13"/></g>
+      <g fill="#F2A7A0"><circle cy="-12" r="9"/><circle cx="11.4" cy="-3.7" r="9"/><circle cx="7" cy="9.7" r="9"/><circle cx="-7" cy="9.7" r="9"/><circle cx="-11.4" cy="-3.7" r="9"/></g>
+      <circle r="6" fill="#7C5332"/>
+    </g>
+    <!-- florzinha do cabelo -->
+    <g transform="translate(110 59) scale(.95)">
+      <g fill="#7C5332"><circle cy="-12" r="13"/><circle cx="11.4" cy="-3.7" r="13"/><circle cx="7" cy="9.7" r="13"/><circle cx="-7" cy="9.7" r="13"/><circle cx="-11.4" cy="-3.7" r="13"/></g>
+      <g fill="#F7B5AE"><circle cy="-12" r="9.5"/><circle cx="11.4" cy="-3.7" r="9.5"/><circle cx="7" cy="9.7" r="9.5"/><circle cx="-7" cy="9.7" r="9.5"/><circle cx="-11.4" cy="-3.7" r="9.5"/></g>
+      <circle r="6" fill="#7C5332"/>
+    </g>
+  </symbol>
+
+  <symbol id="flor" viewBox="-24 -24 48 48">
+    <g fill="#F2A7A0"><circle cy="-12" r="10"/><circle cx="11.4" cy="-3.7" r="10"/><circle cx="7" cy="9.7" r="10"/><circle cx="-7" cy="9.7" r="10"/><circle cx="-11.4" cy="-3.7" r="10"/></g>
+    <circle r="6" fill="#7C5332"/>
+  </symbol>
+
+  <symbol id="i-sacola" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></g></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.2" cy="6.8" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="i-menu"viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-fechar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-coracao" viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.4 4.4 0 0 1 8-2.5A4.4 4.4 0 0 1 20 9c0 6-8 11-8 11z" fill="currentColor"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></g></symbol>
+  <symbol id="i-copiar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 5V4H6a2 2 0 0 0-2 2v10h1"/></g></symbol>
+  <symbol id="i-lixo" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-novelo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M5 7q8 2 11 10M3.5 12q6 0 9 7M9 3.5q8 3 10 9M15 18q2 4 6 2"/></g></symbol>
+</svg>
+
+<!-- ========== Cabeçalho ========== -->
+<header class="fixed inset-x-0 top-0 z-30">
+  <div class="bg-creme/95 backdrop-blur border-b-2 border-areia">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2">
+      <a href="#inicio" class="flex items-center gap-2" aria-label="Naná — início">
+        <svg class="h-14 w-12"><use href="#mascote"/></svg>
+        <span class="font-marca text-4xl leading-none">Naná</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-1 font-bold" aria-label="Principal">
+        <a href="#inicio" class="nav-link rounded-full px-4 py-2 transition-colors hover:bg-areia">Início</a>
+        <a href="#vitrine" class="nav-link rounded-full px-4 py-2 transition-colors hover:bg-areia">Vitrine</a>
+        <a href="#encomendas" class="nav-link rounded-full px-4 py-2 transition-colors hover:bg-areia">Encomendas</a>
+        <a href="#sobre" class="nav-link rounded-full px-4 py-2 transition-colors hover:bg-areia">Sobre</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button id="abrir-sacola" class="btn btn-rosa relative !px-4 !py-2">
+          <svg class="h-5 w-5"><use href="#i-sacola"/></svg>
+          <span class="hidden sm:inline">Sacolinha</span>
+          <span id="contador" class="grid h-6 min-w-6 place-items-center rounded-full bg-canela px-1.5 text-xs text-creme">0</span>
+        </button>
+        <button id="abrir-menu" class="btn btn-claro !p-2 md:!hidden" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-mobile">
+          <svg class="h-6 w-6"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav id="menu-mobile" class="md:hidden px-4 pb-3 font-bold" aria-label="Menu do celular" hidden>
+      <a href="#inicio" class="block rounded-2xl px-4 py-3 hover:bg-areia">Início</a>
+      <a href="#vitrine" class="block rounded-2xl px-4 py-3 hover:bg-areia">Vitrine</a>
+      <a href="#encomendas" class="block rounded-2xl px-4 py-3 hover:bg-areia">Encomendas</a>
+      <a href="#sobre" class="block rounded-2xl px-4 py-3 hover:bg-areia">Sobre</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ========== Início ========== -->
+<section id="inicio" class="relative overflow-hidden pt-28 pb-16 md:pt-36 md:pb-24">
+  <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 md:grid-cols-2">
+    <div class="surge text-center md:text-left">
+      <p class="inline-flex items-center gap-2 rounded-full bg-blush px-4 py-1.5 text-sm font-bold">
+        <svg class="h-4 w-4"><use href="#i-novelo"/></svg> Ateliê de crochê artesanal
+      </p>
+      <h1 class="mt-4">
+        <span class="block font-marca text-8xl leading-tight sm:text-9xl">Naná</span>
+        <span class="block text-2xl font-bold sm:text-3xl">feito à mão com amor</span>
+      </h1>
+      <p class="mx-auto mt-5 max-w-md text-lg font-medium md:mx-0">
+        Cada peça nasce ponto por ponto, sem pressa, para abraçar quem você ama. Bichinhos, acessórios e mimos que carregam carinho de verdade.
+      </p>
+      <div class="mt-8 flex flex-wrap items-start justify-center gap-4 md:justify-start">
+        <a href="#vitrine" class="btn btn-cheio">Ver a vitrine</a>
+        <div class="flex flex-col gap-4">
+          <a href="#encomendas" class="btn btn-claro"><svg class="h-5 w-5 text-rosa"><use href="#i-coracao"/></svg> Pedir encomenda</a>
+          <a id="instagram" href="https://www.instagram.com/" target="_blank" rel="noopener" class="btn btn-rosa"><svg class="h-5 w-5"><use href="#i-instagram"/></svg> Siga-nos no Instagram</a>
+        </div>
+      </div>
+    </div>
+    <div class="relative mx-auto w-full max-w-sm md:max-w-md">
+      <div class="absolute inset-4 rounded-full bg-areia"></div>
+      <div class="absolute inset-0 rounded-full border-[3px] border-dashed border-rosa"></div>
+      <svg class="flutua relative mx-auto aspect-square w-full p-10" role="img" aria-label="Mascote da Naná: menininha de coque com flor rosa, segurando uma florzinha"><use href="#mascote"/></svg>
+      <svg class="flutua absolute left-2 top-6 h-12 w-12" style="animation-delay:-1.5s"><use href="#flor"/></svg>
+      <svg class="flutua absolute bottom-6 right-4 h-9 w-9" style="animation-delay:-3s"><use href="#flor"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Vitrine ========== -->
+<div class="babado babado-cima"></div>
+<section id="vitrine" class="bg-areia py-16">
+  <div class="mx-auto max-w-6xl px-4">
+    <div class="revela text-center">
+      <h2 class="font-marca text-5xl sm:text-6xl">Vitrine</h2>
+      <p class="mt-2 font-medium">Toque em uma peça para ver os detalhes.</p>
+    </div>
+    <div id="filtros" class="mt-8 flex flex-wrap justify-center gap-3" role="group" aria-label="Filtrar por categoria"></div>
+    <ul id="produtos" class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></ul>
+  </div>
+</section>
+<div class="babado babado-baixo"></div>
+
+<!-- ========== Encomendas ========== -->
+<section id="encomendas" class="py-16">
+  <div class="mx-auto grid max-w-6xl gap-10 px-4 lg:grid-cols-5">
+    <div class="revela lg:col-span-2">
+      <h2 class="font-marca text-5xl sm:text-6xl">Encomendas sob medida</h2>
+      <p class="mt-4 text-lg font-medium">Sonhou com uma cor, um tamanho ou um bichinho especial? Conta pra gente!</p>
+      <ol class="mt-8 space-y-4 font-semibold">
+        <li class="flex items-center gap-4"><span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-blush font-marca text-xl">1</span> Você descreve a peça e manda suas fotos de inspiração.</li>
+        <li class="flex items-center gap-4"><span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-blush font-marca text-xl">2</span> Combinamos valor, cores e prazo no WhatsApp.</li>
+        <li class="flex items-center gap-4"><span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-blush font-marca text-xl">3</span> A Naná tece com carinho e envia para você.</li>
+      </ol>
+    </div>
+
+    <form id="form-encomenda" class="revela rounded-[2.5rem] border-2 border-areia bg-white/80 p-6 shadow-macia sm:p-8 lg:col-span-3">
+      <div class="grid gap-5 sm:grid-cols-2">
+        <label class="block font-bold sm:col-span-2">Seu nome
+          <input class="campo mt-1 font-medium" name="nome" required autocomplete="name" placeholder="Como podemos te chamar?">
+        </label>
+        <label class="block font-bold">Tipo de peça
+          <select class="campo mt-1 font-medium" name="tipo" required>
+            <option value="">Escolha…</option>
+            <option>Amigurumi</option>
+            <option>Bolsa ou acessório</option>
+            <option>Roupinha</option>
+            <option>Decoração para casa</option>
+            <option>Lembrancinhas</option>
+            <option>Outra ideia</option>
+          </select>
+        </label>
+        <label class="block font-bold">Data desejada
+          <input class="campo mt-1 font-medium" type="date" name="data" required>
+        </label>
+        <div class="sm:col-span-2">
+          <label for="obs" class="font-bold">Observações</label>
+          <textarea id="obs" class="campo mt-1 font-medium" name="obs" rows="4" placeholder="Cores, tamanho, para quem é o presente…"></textarea>
+          <label id="zona-fotos" class="mt-3 flex cursor-pointer flex-col items-center gap-1 rounded-3xl border-2 border-dashed border-rosa bg-creme p-5 text-center transition-colors hover:bg-blush/40 focus-within:ring-4 focus-within:ring-blush">
+            <svg class="h-8 w-8"><use href="#i-camera"/></svg>
+            <span class="font-bold">Adicionar fotos de inspiração</span>
+            <span class="text-sm font-medium">Clique ou arraste aqui (até 4 imagens)</span>
+            <input id="fotos" type="file" accept="image/*" multiple class="sr-only">
+          </label>
+          <ul id="previas" class="mt-3 flex flex-wrap gap-3"></ul>
+          <p id="aviso-fotos" class="mt-2 text-sm font-bold" role="status"></p>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-cheio mt-6 w-full">Enviar pedido <svg class="h-5 w-5 text-rosa"><use href="#i-coracao"/></svg></button>
+    </form>
+  </div>
+</section>
+
+<!-- ========== Sobre ========== -->
+<div class="babado babado-cima" style="--cor:#F7C8C3"></div>
+<section id="sobre" class="bg-blush py-16">
+  <div class="revela mx-auto max-w-4xl px-4 text-center">
+    <h2 class="font-marca text-5xl sm:text-6xl">Sobre a Naná</h2>
+    <p class="mx-auto mt-5 max-w-2xl text-lg font-medium">
+      A Naná é um cantinho de linhas, agulhas e afeto. Aqui nada é feito em série: cada ponto é contado, cada florzinha é pensada e cada pacotinho sai embrulhado com carinho.
+    </p>
+    <ul class="mt-10 grid gap-5 sm:grid-cols-3">
+      <li class="rounded-[2rem] bg-creme p-6 shadow-macia"><svg class="mx-auto h-10 w-10"><use href="#i-novelo"/></svg><h3 class="mt-3 font-marca text-2xl">Ponto a ponto</h3><p class="mt-1 font-medium">Peças únicas, tecidas à mão.</p></li>
+      <li class="rounded-[2rem] bg-creme p-6 shadow-macia"><svg class="mx-auto h-10 w-10"><use href="#flor"/></svg><h3 class="mt-3 font-marca text-2xl">Do seu jeitinho</h3><p class="mt-1 font-medium">Cores e detalhes sob medida.</p></li>
+      <li class="rounded-[2rem] bg-creme p-6 shadow-macia"><svg class="mx-auto h-10 w-10 text-rosa"><use href="#i-coracao"/></svg><h3 class="mt-3 font-marca text-2xl">Com amor</h3><p class="mt-1 font-medium">Carinho do novelo até o laço.</p></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<!-- ========== Rodapé ========== -->
+<div class="babado babado-cima" style="--cor:#7C5332; background-color:#F7C8C3"></div>
+<footer class="bg-canela px-4 py-12 text-center text-creme">
+  <div class="mx-auto h-24 w-24 rounded-full bg-creme p-2"><svg class="h-full w-full"><use href="#mascote"/></svg></div>
+  <p class="mt-4 font-marca text-5xl">Naná</p>
+  <p class="text-lg font-bold">feito à mão com amor</p>
+  <p class="mx-auto mt-4 max-w-md font-medium">Obrigada por passar por aqui. Que o seu dia seja tão macio quanto um novelo novinho. 🌷</p>
+  <p class="mt-6 text-sm opacity-80">© <span id="ano"></span> Naná · crochê artesanal</p>
+</footer>
+
+<!-- ========== Detalhes da peça ========== -->
+<dialog id="detalhe" class="janela w-[min(92vw,46rem)] rounded-[2.5rem] border-[3px] border-canela bg-creme p-0" aria-labelledby="det-nome">
+  <button class="fechar btn btn-claro absolute right-3 top-3 z-10 !p-2" aria-label="Fechar"><svg class="h-5 w-5"><use href="#i-fechar"/></svg></button>
+  <div class="grid md:grid-cols-2">
+    <div id="det-arte" class="bg-areia p-6"></div>
+    <div class="flex flex-col gap-3 p-6 sm:p-8">
+      <p id="det-cat" class="text-sm font-bold uppercase tracking-wide"></p>
+      <h3 id="det-nome" class="font-marca text-4xl"></h3>
+      <p id="det-desc" class="font-medium"></p>
+      <ul id="det-info" class="space-y-1 text-sm font-semibold"></ul>
+      <p id="det-preco" class="text-3xl font-bold"></p>
+      <button id="det-add" class="btn btn-cheio mt-auto">Adicionar à sacolinha</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- ========== Sacolinha ========== -->
+<dialog id="sacola" class="border-l-[3px] border-canela bg-creme p-0" aria-labelledby="sac-titulo">
+  <div class="flex h-full flex-col">
+    <div class="flex items-center justify-between border-b-2 border-areia p-4">
+      <h2 id="sac-titulo" class="font-marca text-3xl">Sua sacolinha</h2>
+      <button class="fechar btn btn-claro !p-2" aria-label="Fechar sacolinha" autofocus><svg class="h-5 w-5"><use href="#i-fechar"/></svg></button>
+    </div>
+    <div class="px-4 pt-4">
+      <p id="frete-texto" class="text-sm font-bold" role="status"></p>
+      <div id="frete-barra" class="mt-2 h-4 overflow-hidden rounded-full border-2 border-canela bg-white" role="progressbar" aria-label="Progresso para o frete grátis" aria-valuemin="0" aria-valuemax="100">
+        <div id="frete-cheio" class="h-full w-0 rounded-full bg-rosa transition-all duration-500"></div>
+      </div>
+    </div>
+    <div class="flex-1 overflow-y-auto p-4">
+      <ul id="itens" class="space-y-3"></ul>
+      <div id="vazia" class="py-10 text-center">
+        <svg class="mx-auto h-32 w-28"><use href="#mascote"/></svg>
+        <p class="mt-3 font-bold">Sua sacolinha está vazia.</p>
+        <button id="ir-vitrine" class="btn btn-rosa mt-4">Escolher mimos</button>
+      </div>
+    </div>
+    <div class="border-t-2 border-areia p-4">
+      <p class="flex justify-between text-xl font-bold"><span>Subtotal</span><span id="subtotal"></span></p>
+      <button id="gerar" class="btn btn-cheio mt-3 w-full disabled:pointer-events-none disabled:opacity-40">Gerar resumo para o WhatsApp</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- ========== Resumo / confirmação ========== -->
+<dialog id="resumo" class="janela w-[min(92vw,32rem)] rounded-[2.5rem] border-[3px] border-canela bg-creme p-6 sm:p-8" aria-labelledby="res-titulo">
+  <button class="fechar btn btn-claro absolute right-3 top-3 !p-2" aria-label="Fechar"><svg class="h-5 w-5"><use href="#i-fechar"/></svg></button>
+  <svg class="mx-auto h-24 w-20"><use href="#mascote"/></svg>
+  <h3 id="res-titulo" class="mt-2 text-center font-marca text-3xl"></h3>
+  <p id="res-intro" class="mt-2 text-center font-medium"></p>
+  <textarea id="res-texto" class="campo mt-4 text-sm font-medium" rows="9" readonly aria-label="Resumo do pedido"></textarea>
+  <div class="mt-4 flex flex-col gap-3">
+    <button id="copiar" class="btn btn-cheio"><svg class="h-5 w-5"><use href="#i-copiar"/></svg> <span>Copiar resumo</span></button>
+    <a id="zap" class="btn btn-rosa" target="_blank" rel="noopener">Abrir no WhatsApp</a>
+    <button id="compartilhar" class="btn btn-claro" hidden>Compartilhar com as fotos</button>
+  </div>
+</dialog>
+
+<!-- Aviso flutuante -->
+<div id="aviso" class="pointer-events-none fixed bottom-5 left-1/2 z-40 w-max max-w-[90vw] -translate-x-1/2 translate-y-24 rounded-full bg-canela px-5 py-3 text-center font-bold text-creme opacity-0 shadow-fofa transition-all duration-300" role="status"></div>
+
+<script>
+/* ========= CONFIGURAÇÃO — edite aqui ========= */
+const WHATSAPP = '';          // Ex.: '5511999999999' (DDI + DDD + número). Vazio = você escolhe o contato.
+const FRETE_GRATIS = 180;     // valor mínimo para frete grátis, em reais
+const INSTAGRAM = '';         // Ex.: 'nome.do.perfil' (sem @). Vazio = abre a página inicial do Instagram.
+
+/* ========= Desenhos das peças ========= */
+const traco = 'stroke="#7C5332" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"';
+const florzinha = (x, y, s = 1, cor = '#F2A7A0') =>
+  `<g transform="translate(${x} ${y}) scale(${s})" stroke="none"><g fill="#7C5332">${petalas(13)}</g><g fill="${cor}">${petalas(9)}</g><circle r="6" fill="#7C5332"/></g>`;
+const petalas = r => [[0,-12],[11.4,-3.7],[7,9.7],[-7,9.7],[-11.4,-3.7]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('');
+const carinha = (x, y) =>
+  `<path d="M${x-22} ${y}q6-8 12 0M${x+10} ${y}q6-8 12 0M${x-7} ${y+10}q7 8 14 0" fill="none"/><g fill="#F2A7A0" stroke="none" opacity=".75"><circle cx="${x-25}" cy="${y+11}" r="7"/><circle cx="${x+25}" cy="${y+11}" r="7"/></g>`;
+const arte = (conteudo, nome) => `<svg viewBox="0 0 200 200" class="h-full w-full" role="img" aria-label="Ilustração: ${nome}"><g ${traco}>${conteudo}</g></svg>`;
+
+const DESENHOS = {
+  coelha: `<ellipse cx="76" cy="47" rx="15" ry="38" fill="#FFF6EA" transform="rotate(-9 76 47)"/><ellipse cx="124" cy="47" rx="15" ry="38" fill="#FFF6EA" transform="rotate(9 124 47)"/><ellipse cx="76" cy="48" rx="6" ry="26" fill="#F7C8C3" stroke="none" transform="rotate(-9 76 48)"/><ellipse cx="124" cy="48" rx="6" ry="26" fill="#F7C8C3" stroke="none" transform="rotate(9 124 48)"/><path d="M70 130l-18 56q48 14 96 0l-18-56z" fill="#F2A7A0"/><path d="M70 130l-18 56q48 14 96 0l-18-56z" fill="url(#ponto)"/><circle cx="100" cy="100" r="47" fill="#FFF6EA"/>${carinha(100,100)}${florzinha(132,66,.9)}`,
+  urso: `<circle cx="62" cy="52" r="20" fill="#C69A6D"/><circle cx="138" cy="52" r="20" fill="#C69A6D"/><ellipse cx="100" cy="150" rx="46" ry="38" fill="#C69A6D"/><ellipse cx="66" cy="180" rx="22" ry="14" fill="#C69A6D"/><ellipse cx="134" cy="180" rx="22" ry="14" fill="#C69A6D"/><circle cx="100" cy="90" r="50" fill="#C69A6D"/><ellipse cx="100" cy="104" rx="23" ry="17" fill="#F9ECD8"/><path d="M80 82q5-7 10 0M110 82q5-7 10 0M100 101v7q-6 7-11 2M100 108q6 7 11 2" fill="none"/><ellipse cx="100" cy="98" rx="7" ry="5" fill="#7C5332"/><path d="M100 142l-28-12v26zM100 142l28-12v26z" fill="#F2A7A0"/><circle cx="100" cy="142" r="7" fill="#F2A7A0"/>`,
+  bolsa: `<path d="M65 90C65 20 135 20 135 90" fill="none" stroke-width="11"/><path d="M65 90C65 20 135 20 135 90" fill="none" stroke="#C69A6D" stroke-width="4"/><path d="M38 82h124l-10 82q-4 18-24 18H72q-20 0-24-18z" fill="#EFDCB4"/><path d="M38 82h124l-10 82q-4 18-24 18H72q-20 0-24-18z" fill="url(#ponto)"/><path d="M38 82q10 16 21 0t21 0 20 0 21 0 21 0 20 0" fill="#F9ECD8"/>${florzinha(100,136,1.5,'#FFF6EA')}`,
+  tiara: `<path d="M34 150C24 40 176 40 166 150" fill="none" stroke-width="20"/><path d="M34 150C24 40 176 40 166 150" fill="none" stroke="#F7C8C3" stroke-width="12"/><path d="M34 150C24 40 176 40 166 150" fill="none" stroke="#FFF6EA" stroke-width="3" stroke-dasharray="4 10"/>${florzinha(100,67,1.7)}${florzinha(58,90,1,'#FFF6EA')}${florzinha(142,90,1,'#FFF6EA')}<path d="M72 68q-16-14-24 2 14 10 24-2zM128 68q16-14 24 2-14 10-24-2z" fill="#9AA873"/>`,
+  cesto: `<circle cx="72" cy="78" r="26" fill="#F2A7A0"/><circle cx="125" cy="72" r="31" fill="#F9ECD8"/><path d="M52 68q22 0 40 24M102 58q28 4 46 26M106 80q16 2 26 16" fill="none"/><path d="M36 96h128l-12 68q-4 16-22 16H70q-18 0-22-16z" fill="#C69A6D"/><path d="M36 96h128l-12 68q-4 16-22 16H70q-18 0-22-16z" fill="url(#ponto)"/><rect x="28" y="86" width="144" height="22" rx="11" fill="#EFDCB4"/>${florzinha(100,142,1.1)}`,
+  buque: `<path d="M100 170L62 70M100 170V52M100 170l40-98" fill="none"/><path d="M88 122q-30 0-36-22 28-4 36 22zM112 124q30 0 36-22-28-4-36 22z" fill="#9AA873"/>${florzinha(60,62,1.4)}${florzinha(100,42,1.5,'#FFF6EA')}${florzinha(142,66,1.4,'#F7C8C3')}<path d="M70 118h60l-30 70z" fill="#EFDCB4"/><path d="M70 118h60l-30 70z" fill="url(#ponto)"/><path d="M100 150l-22-9v20zM100 150l22-9v20z" fill="#F2A7A0"/><circle cx="100" cy="150" r="5" fill="#F2A7A0"/>`
+};
+
+/* ========= Peças da vitrine (nomes e preços de exemplo) ========= */
+const CATEGORIAS = { todos:'Todos', amigurumi:'Amigurumis', moda:'Moda & Acessórios', casa:'Casa & Mimo' };
+const PRODUTOS = [
+  { id:'coelha', nome:'Coelhinha Lili', cat:'amigurumi', preco:89.90, desc:'Coelhinha de orelhas compridas, vestidinho rosa e flor no cabelo. Uma companheira macia para todas as sonecas.', info:['Altura: 30 cm','Fio 100% algodão','Enchimento antialérgico','Prazo: 10 dias úteis'] },
+  { id:'urso', nome:'Ursinho Tobias', cat:'amigurumi', preco:79.90, desc:'Ursinho caramelo de laço rosa, do tamanho certo para um abraço apertado.', info:['Altura: 25 cm','Fio 100% algodão','Enchimento antialérgico','Prazo: 8 dias úteis'] },
+  { id:'bolsa', nome:'Bolsa Margarida', cat:'moda', preco:119.90, desc:'Bolsa em ponto concha com alça firme e uma flor aplicada à mão.', info:['Tamanho: 28 × 22 cm','Fio de algodão encorpado','Com forro em tecido','Prazo: 12 dias úteis'] },
+  { id:'tiara', nome:'Tiara Jardim', cat:'moda', preco:34.90, desc:'Tiara delicada com três florzinhas e folhinhas, para enfeitar qualquer dia.', info:['Ajustável: infantil e adulto','Fio de algodão macio','Prazo: 5 dias úteis'] },
+  { id:'cesto', nome:'Cesto Aconchego', cat:'casa', preco:64.90, desc:'Cesto estruturado para guardar novelos, brinquedos ou os mimos da penteadeira.', info:['Tamanho: 22 cm de diâmetro','Fio de malha reciclado','Prazo: 7 dias úteis'] },
+  { id:'buque', nome:'Buquê Eterno', cat:'casa', preco:54.90, desc:'Flores de crochê que nunca murcham, embrulhadas com laço. Um presente para guardar.', info:['3 flores com folhas','Altura: 32 cm','Prazo: 6 dias úteis'] }
+];
+
+/* ========= Utilidades ========= */
+const $ = s => document.querySelector(s);
+const reais = v => v.toLocaleString('pt-BR', { style:'currency', currency:'BRL' });
+const porId = id => PRODUTOS.find(p => p.id === id);
+
+let tempoAviso;
+function avisar(texto) {
+  const a = $('#aviso');
+  a.textContent = texto;
+  a.classList.remove('translate-y-24','opacity-0');
+  clearTimeout(tempoAviso);
+  tempoAviso = setTimeout(() => a.classList.add('translate-y-24','opacity-0'), 2400);
+}
+
+/* ========= Vitrine ========= */
+let filtro = 'todos';
+function desenharFiltros() {
+  $('#filtros').innerHTML = Object.entries(CATEGORIAS).map(([k, nome]) =>
+    `<button class="btn ${k === filtro ? 'btn-cheio' : 'btn-claro'} !px-5 !py-2" data-filtro="${k}" aria-pressed="${k === filtro}">${nome}</button>`).join('');
+}
+function desenharProdutos() {
+  $('#produtos').innerHTML = PRODUTOS.filter(p => filtro === 'todos' || p.cat === filtro).map((p, i) => `
+    <li class="surge flex flex-col rounded-[2rem] border-2 border-white bg-creme p-4 shadow-macia transition hover:-translate-y-1.5 hover:border-rosa" style="animation-delay:${i * 70}ms">
+      <button class="group text-left" data-ver="${p.id}" aria-label="Ver detalhes de ${p.nome}">
+        <span class="block aspect-square overflow-hidden rounded-3xl bg-white p-5"><span class="block h-full transition duration-300 group-hover:scale-110 group-hover:-rotate-2">${arte(DESENHOS[p.id], p.nome)}</span></span>
+        <span class="mt-4 block text-xs font-bold uppercase tracking-wide opacity-80">${CATEGORIAS[p.cat]}</span>
+        <span class="block font-marca text-2xl">${p.nome}</span>
+      </button>
+      <div class="mt-auto flex items-center justify-between gap-2 pt-3">
+        <span class="text-xl font-bold">${reais(p.preco)}</span>
+        <button class="btn btn-rosa !px-4 !py-2 text-sm" data-add="${p.id}" aria-label="Adicionar ${p.nome} à sacolinha"><svg class="h-4 w-4"><use href="#i-sacola"/></svg> Adicionar</button>
+      </div>
+    </li>`).join('');
+}
+$('#filtros').addEventListener('click', e => {
+  const b = e.target.closest('[data-filtro]');
+  if (!b) return;
+  filtro = b.dataset.filtro;
+  desenharFiltros(); desenharProdutos();
+  $(`[data-filtro="${filtro}"]`).focus();
+});
+
+let pecaAberta;
+$('#produtos').addEventListener('click', e => {
+  const ver = e.target.closest('[data-ver]'), add = e.target.closest('[data-add]');
+  if (add) adicionar(add.dataset.add);
+  if (!ver) return;
+  const p = porId(ver.dataset.ver);
+  pecaAberta = p.id;
+  $('#det-arte').innerHTML = `<div class="mx-auto aspect-square max-w-[11rem] md:max-w-xs">${arte(DESENHOS[p.id], p.nome)}</div>`;
+  $('#det-cat').textContent = CATEGORIAS[p.cat];
+  $('#det-nome').textContent = p.nome;
+  $('#det-desc').textContent = p.desc;
+  $('#det-info').innerHTML = p.info.map(t => `<li class="flex items-center gap-2"><svg class="h-4 w-4"><use href="#flor"/></svg>${t}</li>`).join('');
+  $('#det-preco').textContent = reais(p.preco);
+  $('#detalhe').showModal();
+});
+$('#det-add').addEventListener('click', () => { $('#detalhe').close(); adicionar(pecaAberta); });
+
+/* ========= Sacolinha ========= */
+let sacola = {};
+try {
+  const salvo = JSON.parse(localStorage.getItem('nana-sacola')) || {};
+  for (const [id, q] of Object.entries(salvo)) if (porId(id) && q > 0) sacola[id] = Math.min(99, Math.floor(q));
+} catch {}
+
+const subtotal = () => Object.entries(sacola).reduce((t, [id, q]) => t + Math.round(porId(id).preco * 100) * q, 0) / 100;
+
+function adicionar(id) {
+  sacola[id] = Math.min(99, (sacola[id] || 0) + 1);
+  atualizarSacola();
+  const c = $('#contador');
+  c.classList.remove('pulo'); void c.offsetWidth; c.classList.add('pulo');
+  avisar(`${porId(id).nome} foi para a sacolinha 🌸`);
+}
+
+function atualizarSacola() {
+  try { localStorage.setItem('nana-sacola', JSON.stringify(sacola)); } catch {}
+  const lista = Object.entries(sacola), total = subtotal();
+  const qtd = lista.reduce((t, [, q]) => t + q, 0);
+  $('#contador').textContent = qtd;
+  $('#abrir-sacola').setAttribute('aria-label', `Abrir sacolinha, ${qtd} ${qtd === 1 ? 'item' : 'itens'}`);
+  $('#itens').innerHTML = lista.map(([id, q]) => {
+    const p = porId(id);
+    return `<li class="flex gap-3 rounded-3xl border-2 border-areia bg-white p-3">
+      <div class="h-20 w-20 shrink-0 rounded-2xl bg-areia p-1">${arte(DESENHOS[id], p.nome)}</div>
+      <div class="min-w-0 flex-1">
+        <div class="flex justify-between gap-2"><p class="font-bold">${p.nome}</p>
+          <button data-acao="tirar" data-id="${id}" aria-label="Remover ${p.nome}"><svg class="h-5 w-5"><use href="#i-lixo"/></svg></button></div>
+        <div class="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+          <div class="flex items-center gap-2 font-bold">
+            <button class="h-8 w-8 rounded-full bg-areia hover:bg-blush" data-acao="menos" data-id="${id}" aria-label="Diminuir ${p.nome}">−</button>
+            <span class="w-6 text-center">${q}</span>
+            <button class="h-8 w-8 rounded-full bg-areia hover:bg-blush" data-acao="mais" data-id="${id}" aria-label="Aumentar ${p.nome}">+</button>
+          </div>
+          <p class="font-bold">${reais(p.preco * q)}</p>
+        </div>
+      </div></li>`;
+  }).join('');
+  $('#vazia').hidden = lista.length > 0;
+  $('#subtotal').textContent = reais(total);
+  $('#gerar').disabled = !lista.length;
+  const pct = Math.min(100, Math.round(total / FRETE_GRATIS * 100));
+  $('#frete-cheio').style.width = pct + '%';
+  $('#frete-barra').setAttribute('aria-valuenow', pct);
+  $('#frete-texto').textContent = total >= FRETE_GRATIS
+    ? '🎉 Oba! Você ganhou frete grátis!'
+    : `Faltam ${reais(FRETE_GRATIS - total)} para o frete grátis 🚚`;
+}
+
+$('#itens').addEventListener('click', e => {
+  const b = e.target.closest('[data-acao]');
+  if (!b) return;
+  const { acao, id } = b.dataset;
+  if (acao === 'mais') sacola[id] = Math.min(99, sacola[id] + 1);
+  if (acao === 'menos') sacola[id]--;
+  if (acao === 'tirar' || sacola[id] <= 0) delete sacola[id];
+  atualizarSacola();
+  // mantém o foco do teclado depois de redesenhar a lista
+  ($(`#itens [data-acao="${acao}"][data-id="${id}"]`) || $('#sacola .fechar')).focus();
+});
+
+function fecharSacola() {
+  const d = $('#sacola');
+  if (!d.open || d.classList.contains('saindo')) return;
+  d.classList.add('saindo');
+  setTimeout(() => { d.close(); d.classList.remove('saindo'); }, 240);
+}
+$('#abrir-sacola').addEventListener('click', () => $('#sacola').showModal());
+$('#sacola').addEventListener('cancel', e => { e.preventDefault(); fecharSacola(); });
+$('#ir-vitrine').addEventListener('click', () => { $('#sacola').close(); $('#vitrine').scrollIntoView(); });
+
+/* Fechar janelas pelo X ou clicando fora */
+document.querySelectorAll('dialog').forEach(d => {
+  const fechar = () => d.id === 'sacola' ? fecharSacola() : d.close();
+  d.querySelector('.fechar').addEventListener('click', fechar);
+  d.addEventListener('mousedown', e => {
+    const r = d.getBoundingClientRect();
+    if (e.target === d && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) fechar();
+  });
+});
+
+/* ========= Resumo para WhatsApp ========= */
+let fotos = [];   // { arquivo, url }
+
+function abrirResumo(titulo, intro, texto, comFotos) {
+  $('#res-titulo').textContent = titulo;
+  $('#res-intro').textContent = intro;
+  $('#res-texto').value = texto;
+  $('#zap').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
+  $('#copiar span').textContent = 'Copiar resumo';
+  const arquivos = fotos.map(f => f.arquivo);
+  $('#compartilhar').hidden = !(comFotos && arquivos.length && navigator.canShare?.({ files: arquivos }));
+  $('#resumo').showModal();
+}
+
+$('#gerar').addEventListener('click', () => {
+  const total = subtotal();
+  const linhas = Object.entries(sacola).map(([id, q]) => `• ${q}x ${porId(id).nome} — ${reais(porId(id).preco * q)}`);
+  const texto = ['Oi, Naná! 🌸 Quero fazer este pedido:', '', ...linhas, '',
+    `Subtotal: ${reais(total)}`,
+    `Frete: ${total >= FRETE_GRATIS ? 'grátis 🎉' : 'a combinar'}`, '',
+    'Pode me confirmar o prazo e o pagamento?'].join('\n');
+  $('#sacola').close();
+  abrirResumo('Pedido prontinho!', 'Copie o resumo e mande para a Naná no WhatsApp.', texto, false);
+});
+
+$('#copiar').addEventListener('click', async () => {
+  const campo = $('#res-texto');
+  let ok = false;
+  try { await navigator.clipboard.writeText(campo.value); ok = true; }
+  catch { campo.select(); ok = document.execCommand('copy'); }
+  $('#copiar span').textContent = ok ? 'Copiado! 💕' : 'Selecione o texto e copie';
+});
+
+$('#compartilhar').addEventListener('click', async () => {
+  try { await navigator.share({ text: $('#res-texto').value, files: fotos.map(f => f.arquivo) }); } catch {}
+});
+
+/* ========= Encomendas e fotos ========= */
+const form = $('#form-encomenda');
+const hoje = new Date();
+form.elements.data.min = new Date(hoje - hoje.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
+function receberFotos(lista) {
+  const imagens = [...lista].filter(f => f.type.startsWith('image/'));
+  const vagas = 4 - fotos.length;
+  imagens.slice(0, vagas).forEach(arquivo => fotos.push({ arquivo, url: URL.createObjectURL(arquivo) }));
+  $('#aviso-fotos').textContent =
+    imagens.length < lista.length ? 'Só aceitamos arquivos de imagem.' :
+    imagens.length > vagas ? 'O limite é de 4 fotos.' : '';
+  desenharPrevias();
+}
+function desenharPrevias() {
+  $('#previas').replaceChildren(...fotos.map((f, i) => {
+    const li = document.createElement('li');
+    li.className = 'surge relative';
+    const img = Object.assign(document.createElement('img'), { src: f.url, alt: f.arquivo.name, className: 'h-20 w-20 rounded-2xl border-2 border-canela object-cover' });
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'absolute -right-2 -top-2 grid h-7 w-7 place-items-center rounded-full bg-canela text-creme';
+    b.setAttribute('aria-label', `Remover foto ${f.arquivo.name}`);
+    b.innerHTML = '<svg class="h-4 w-4"><use href="#i-fechar"/></svg>';
+    b.addEventListener('click', () => {
+      URL.revokeObjectURL(f.url);
+      fotos.splice(i, 1);
+      $('#aviso-fotos').textContent = '';
+      desenharPrevias();
+    });
+    li.append(img, b);
+    return li;
+  }));
+}
+$('#fotos').addEventListener('change', e => { receberFotos(e.target.files); e.target.value = ''; });
+const zona = $('#zona-fotos');
+['dragenter','dragover'].forEach(ev => zona.addEventListener(ev, e => { e.preventDefault(); zona.classList.add('bg-blush'); }));
+['dragleave','drop'].forEach(ev => zona.addEventListener(ev, e => { e.preventDefault(); zona.classList.remove('bg-blush'); }));
+zona.addEventListener('drop', e => receberFotos(e.dataTransfer.files));
+// soltar uma foto fora da área não deve tirar a pessoa da página
+['dragover','drop'].forEach(ev => window.addEventListener(ev, e => e.preventDefault()));
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(form));
+  if (!d.nome.trim()) { form.elements.nome.value = ''; form.reportValidity(); return; }
+  const n = fotos.length;
+  const texto = [`Oi, Naná! 🌸 Aqui é ${d.nome.trim()} e quero uma encomenda:`, '',
+    `• Peça: ${d.tipo}`,
+    `• Para quando: ${d.data.split('-').reverse().join('/')}`,
+    d.obs.trim() ? `• Observações: ${d.obs.trim()}` : null,
+    n ? `• Vou enviar ${n} foto${n > 1 ? 's' : ''} de inspiração aqui na conversa 📷` : null
+  ].filter(l => l !== null).join('\n');
+  abrirResumo(`Quase lá, ${d.nome.trim().split(' ')[0]}!`,
+    'Seu pedido está pronto. Ele só chega à Naná quando você enviar a mensagem no WhatsApp' + (n ? ', junto com as fotos.' : '.'),
+    texto, true);
+});
+
+/* ========= Menu, animações e início ========= */
+const menu = $('#menu-mobile'), botaoMenu = $('#abrir-menu');
+function alternarMenu(abrir) {
+  menu.hidden = !abrir;
+  botaoMenu.setAttribute('aria-expanded', abrir);
+  botaoMenu.setAttribute('aria-label', abrir ? 'Fechar menu' : 'Abrir menu');
+  botaoMenu.querySelector('use').setAttribute('href', abrir ? '#i-fechar' : '#i-menu');
+}
+botaoMenu.addEventListener('click', () => alternarMenu(menu.hidden));
+menu.addEventListener('click', e => { if (e.target.closest('a')) alternarMenu(false); });
+
+const observarRevela = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('visivel'); observarRevela.unobserve(e.target); }
+}), { threshold: .12 });
+document.querySelectorAll('.revela').forEach(el => observarRevela.observe(el));
+
+const observarSecao = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  document.querySelectorAll('.nav-link').forEach(a => {
+    const ativo = a.hash === '#' + e.target.id;
+    a.classList.toggle('bg-blush', ativo);
+    ativo ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+  });
+}), { rootMargin: '-45% 0px -50% 0px' });
+document.querySelectorAll('main section[id]').forEach(s => observarSecao.observe(s));
+
+$('#ano').textContent = hoje.getFullYear();
+if (INSTAGRAM) $('#instagram').href = `https://www.instagram.com/${INSTAGRAM}/`;
+desenharFiltros();
+desenharProdutos();
+atualizarSacola();
+</script>
+</body>
+</html>
